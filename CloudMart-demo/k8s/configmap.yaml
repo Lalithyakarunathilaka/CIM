@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudmart-config
+  namespace: cloudmart-prod
+data:
+  AWS_REGION: "us-east-1"
+  
+  # Product Service
+  PRODUCT_STORE_BACKEND: "dynamodb"
+  PRODUCT_DYNAMODB_TABLE: "cloudmart-products"
+  
+  # Order Service
+  PRODUCT_SERVICE_URL: "http://product-service:8001"
+  ORDER_QUEUE_BACKEND: "sqs"
+  ORDER_SQS_QUEUE_URL: "https://sqs.us-east-1.amazonaws.com/<ACCOUNT_ID>/cloudmart-orders"
+  
+  # User Service
+  USER_DB_BACKEND: "postgres"
+  
+  # Notification Service
+  NOTIFICATION_QUEUE_BACKEND: "sqs"
+  NOTIFICATION_SQS_QUEUE_URL: "https://sqs.us-east-1.amazonaws.com/<ACCOUNT_ID>/cloudmart-orders"
+  NOTIFICATION_EMAIL_BACKEND: "ses"
+  NOTIFICATION_FROM_EMAIL: "noreply@cloudmart.example"
+  ORDER_SERVICE_URL: "http://order-service:8002"
